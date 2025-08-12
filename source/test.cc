@@ -1,5 +1,7 @@
 #include "logger.hpp"
 #include "util.hpp"
+#include "db.hpp"
+#include "online.hpp"
 
 #define HOST "127.0.0.1"
 #define PORT 3306
@@ -59,11 +61,42 @@ void filetest()
     std::cout << body << std::endl;
 }
 
+void db_test()
+{
+    user_table ut(HOST, USER, PASSWORD, DBNAME, PORT);
+    Json::Value user;
+    user["username"] = "sally";
+    //user["password"] = "11111111";
+    bool ret = ut.insert(user);
+    
+}
+
+void online_test()
+{
+    online_manager om;
+    wsserver_t::connection_ptr conn;
+    uint64_t uid = 1111;
+    om.enter_game_hall(uid,conn);
+    if(om.is_in_game_hall(1111))
+    {
+        DLOG("in the hall!");
+    }
+
+    om.exit_game_hall(uid);
+    if(!om.is_in_game_hall(1111))
+    {
+        DLOG("not in the hall!");
+    }
+}
+
 int main()
 {
     //mysql_test();
     //json_test();
     //str_test();
-    filetest();
+    //filetest();
+    //db_test();
+    online_test();
+
     return 0;
 }
