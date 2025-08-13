@@ -2,6 +2,7 @@
 #include "util.hpp"
 #include "db.hpp"
 #include "online.hpp"
+#include "room.hpp"
 
 #define HOST "127.0.0.1"
 #define PORT 3306
@@ -89,6 +90,14 @@ void online_test()
     }
 }
 
+void room_test()
+{   
+    user_table ut(HOST, USER, PASSWORD, DBNAME, PORT);
+    online_manager om;
+    room_manager rm(&ut,&om);
+    rm.create_room(10,20);
+}
+
 int main()
 {
     //mysql_test();
@@ -96,7 +105,8 @@ int main()
     //str_test();
     //filetest();
     //db_test();
-    online_test();
+    //online_test();
+    room_test();
 
     return 0;
 }
