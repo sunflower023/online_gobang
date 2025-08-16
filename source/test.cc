@@ -3,6 +3,7 @@
 #include "db.hpp"
 #include "online.hpp"
 #include "room.hpp"
+#include "session.hpp"
 
 #define HOST "127.0.0.1"
 #define PORT 3306
@@ -98,6 +99,11 @@ void room_test()
     rm.create_room(10,20);
 }
 
+void session_test()
+{
+    
+}
+
 int main()
 {
     //mysql_test();
@@ -106,7 +112,8 @@ int main()
     //filetest();
     //db_test();
     //online_test();
-    room_test();
+    //room_test();
+    session_test();
 
     return 0;
 }
