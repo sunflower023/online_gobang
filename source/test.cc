@@ -4,6 +4,7 @@
 #include "online.hpp"
 #include "room.hpp"
 #include "session.hpp"
+#include "matcher.hpp"
 
 #define HOST "127.0.0.1"
 #define PORT 3306
@@ -99,9 +100,13 @@ void room_test()
     rm.create_room(10,20);
 }
 
-void session_test()
+void macher_test()
 {
-    
+    user_table ut(HOST, USER, PASSWORD, DBNAME, PORT);
+    online_manager om;
+    room_manager rm(&ut,&om);
+    rm.create_room(10,20);
+    matcher mc(&rm,&ut,&om);
 }
 
 int main()
@@ -113,7 +118,7 @@ int main()
     //db_test();
     //online_test();
     //room_test();
-    session_test();
+    macher_test();
 
     return 0;
 }
