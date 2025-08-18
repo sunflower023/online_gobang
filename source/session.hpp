@@ -52,6 +52,7 @@ class session_manager
             std::unique_lock<std::mutex> lock(_mutex);
             session::ptr ssp = std::make_shared<session>(_next_ssid);
             ssp->set_statu(statu);
+            ssp->set_user(uid);
             _session.insert(std::make_pair(_next_ssid,ssp));
             _next_ssid++;
             return ssp;

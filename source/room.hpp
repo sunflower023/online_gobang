@@ -108,14 +108,14 @@ class room
             if(_online_user->is_in_game_room(_white_id) == false)
             {
                 json_resp["result"] = true;
-                json_resp["reason"] = "The other party disconnects, you win!";
+                json_resp["reason"] = "对方掉线，您获胜！";
                 json_resp["winner"] = (Json::UInt64)_black_id;
                 return json_resp;
             }
             if(_online_user->is_in_game_room(_black_id) == false)
             {
                 json_resp["result"] = true;
-                json_resp["reason"] = "The other party disconnects, you win!";
+                json_resp["reason"] = "对方掉线，您获胜！";
                 json_resp["winner"] = (Json::UInt64)_white_id;
                 return json_resp;
             }
@@ -124,7 +124,7 @@ class room
             if(_board[chess_row][chess_col] != 0)
             {
                 json_resp["result"] = false;
-                json_resp["reason"] = "There are already chess pieces in the current position!";
+                json_resp["reason"] = "当前位置已经有棋子了！";
                 return json_resp;
             }
 
@@ -133,7 +133,7 @@ class room
             uint64_t winner_id = check_win(chess_row,chess_col,cur_color);
             if(winner_id != 0)
             {
-                json_resp["reason"] = "Five chess pieces connected, you win!";
+                json_resp["reason"] = "五星连珠，您获胜！";
             }
             json_resp["result"] = true;
             json_resp["winner"] = (Json::UInt64)winner_id;
@@ -150,7 +150,7 @@ class room
             if(pos != std::string::npos)
             {
                 json_resp["result"] = false;
-                json_resp["reason"] = "The message contains sensitive words and cannot be sent!";
+                json_resp["reason"] = "包含敏感词汇，发送失败！";
                 return json_resp;
             }
             json_resp["result"] = true;
@@ -167,7 +167,7 @@ class room
                 uint64_t winner_id = (Json::UInt64)(uid == _white_id ? _black_id : _white_id);
                 json_resp["optype"] = "put_chess";
                 json_resp["result"] = true;
-                json_resp["reason"] = "The other party disconnects, you win!";
+                json_resp["reason"] = "对方掉线，您获胜！";
                 json_resp["room_id"] = (Json::UInt64)_room_id;
                 json_resp["uid"] = (Json::UInt64)uid;
                 json_resp["row"] = -1;
@@ -193,7 +193,7 @@ class room
             {
                 json_resp["optype"] = req["optype"].asString();
                 json_resp["result"] = false;
-                json_resp["reason"] = "room_id not match!";
+                json_resp["reason"] = "房间号不匹配！";
                 broadcast(json_resp);
                 return;
             }
@@ -219,7 +219,7 @@ class room
             {
                 json_resp["optype"] = req["optype"].asString();
                 json_resp["result"] = false;
-                json_resp["reason"] = "Unknown operate!";
+                json_resp["reason"] = "未知操作！";
             }
             std::string body;
             json_util::serialize(json_resp,body);

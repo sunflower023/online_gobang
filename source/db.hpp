@@ -29,7 +29,7 @@ public:
     // 注册时新增用户
     bool insert(Json::Value &user)
     {
-        #define INSERT_USER "insert user values(null,'%s',password('%s'),1200,0,0);"
+        #define INSERT_USER "insert user values(null,'%s','%s',1200,0,0);"
         if (user["password"].isNull() || user["username"].isNull()) 
         {
                     DLOG("INPUT PASSWORD OR USERNAME");
@@ -51,7 +51,7 @@ public:
     bool login(Json::Value &user)
     {
         // 以用户名和密码共同作为查询条件来查询，若查询到数据则表示存在一致的，登录通过
-        #define LOGIN_USER "select id,score,total_count,win_count from user where username='%s' and password=password('%s');"
+        #define LOGIN_USER "select id,score,total_count,win_count from user where username='%s' and password=('%s');"
         char sql[4096] = {0};
         sprintf(sql,LOGIN_USER,user["username"].asCString(),user["password"].asCString());
         MYSQL_RES* res = NULL;
@@ -76,7 +76,8 @@ public:
         int row_num = mysql_num_rows(res);
         if(row_num != 1)
         {
-            DLOG("login user info is not unique!");
+            DLOG("sql:%s",sql);
+            DLOG("login user info is not unique!there are %d rows!",row_num);
             return false;
         }
 

@@ -1,10 +1,4 @@
-#include "logger.hpp"
-#include "util.hpp"
-#include "db.hpp"
-#include "online.hpp"
-#include "room.hpp"
-#include "session.hpp"
-#include "matcher.hpp"
+#include "server.hpp"
 
 #define HOST "127.0.0.1"
 #define PORT 3306
@@ -109,6 +103,7 @@ void macher_test()
     matcher mc(&rm,&ut,&om);
 }
 
+
 int main()
 {
     //mysql_test();
@@ -118,7 +113,11 @@ int main()
     //db_test();
     //online_test();
     //room_test();
-    macher_test();
+    //macher_test();
+
+    gobang_server _server(HOST,USER, PASSWORD, DBNAME, PORT);
+    _server.start(8080);
+    
 
     return 0;
 }
