@@ -216,7 +216,7 @@ class gobang_server
             conn->set_status(websocketpp::http::status_code::ok);
 
             // 4.刷新session的过期时间
-            _sm.set_session_expire_time(ssp->ssid(),SESSION_FOREVER);
+            _sm.set_session_expire_time(ssp->ssid(),SESSION_TIMEOUT);
         }
 
         void http_callback(websocketpp::connection_hdl hdl)
